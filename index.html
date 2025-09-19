@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro ONG Jobs</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="topo">
+      <div class="logo">
+        <i class="fa-solid fa-globe"></i>
+      </div>
+      <h1>Formulário - Agência de Empregos para ONGs</h1>
+    </header>
+  
+    <!-- Container com lado esquerdo e direito -->
+    <div class="container">
+      <div class="lado-esquerdo">
+        <!-- Papel de parede ou imagem decorativa -->
+      </div>
+      <div class="lado-direito">
+        <form id="formOng" enctype="multipart/form-data">
+  
+          <label for="nome">Nome Completo:</label>
+          <input type="text" id="nome" name="nome" required>
+  
+          <label for="email">E-mail:</label>
+          <input type="email" id="email" name="email" required>
+  
+          <label for="telefone">Telefone (somente números):</label>
+          <input type="text" id="telefone" name="telefone" maxlength="11" required>
+  
+          <label for="nascimento">Data de Nascimento:</label>
+          <input type="date" id="nascimento" name="nascimento" required>
+  
+          <label for="genero">Gênero:</label>
+          <select id="genero" name="genero" required>
+            <option value="">Selecione...</option>
+            <option value="feminino">Feminino</option>
+            <option value="masculino">Masculino</option>
+            <option value="nao">Prefiro não informar</option>
+          </select>
+  
+          <label for="endereco">Endereço (CEP, rua, nº):</label>
+          <input type="text" id="endereco" name="endereco" required>
+  
+          <label for="area">Área de Interesse:</label>
+          <select id="area" name="area" required>
+            <option value="">Selecione...</option>
+            <option value="educacao">Educação</option>
+            <option value="meio-ambiente">Meio Ambiente</option>
+            <option value="saude">Saúde</option>
+            <option value="assistencia">Assistência Social</option>
+          </select>
+  
+          <label for="experiencia">Experiência Profissional:</label>
+          <textarea id="experiencia" name="experiencia" rows="4" placeholder="Descreva suas experiências"></textarea>
+  
+          <label for="escolaridade">Escolaridade:</label>
+          <select id="escolaridade" name="escolaridade" required>
+            <option value="">Selecione...</option>
+            <option value="fundamental">Fundamental</option>
+            <option value="medio">Médio</option>
+            <option value="tecnico">Técnico</option>
+            <option value="superior">Superior</option>
+            <option value="pos">Especialização</option>
+          </select>
+  
+          <label for="login">Login (usuário):</label>
+          <input type="text" id="login" name="login" required>
+  
+          <label for="senha">Senha (8 caracteres):</label>
+          <input type="password" id="senha" name="senha" required>
+  
+          <label for="curriculo">Anexar Currículo (PDF):</label>
+          <input type="file" id="curriculo" name="curriculo" accept="application/pdf" required>
+  
+          <label class="termos">
+            <input type="checkbox" id="termos" required>
+            Aceito os Termos e Condições
+          </label>
+  
+          <div class="botoes">
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpar Campos</button>
+          </div>
+  
+        </form>
+      </div>
+    </div>
+  
+    <script>
+      const form = document.getElementById('formOng');
+      const nome = document.getElementById('nome');
+      const telefone = document.getElementById('telefone');
+      const senha = document.getElementById('senha');
+  
+      nome.addEventListener('input', () => {
+        nome.value = nome.value.toUpperCase();
+      });
+  
+      telefone.addEventListener('input', () => {
+        telefone.value = telefone.value.replace(/\D/g, '');
+      });
+  
+      function validarSenha(s) {
+        const regex = /^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+        return regex.test(s);
+      }
+  
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+  
+        if (!validarSenha(senha.value)) {
+          alert('Senha inválida! Deve conter 8 caracteres, 1 maiúscula, 1 número e 1 especial.');
+          senha.focus();
+          return;
+        }
+  
+        alert('Formulário Enviado com Sucesso!');
+        form.reset();
+      });
+    </script>
+  
+  </body>
+  

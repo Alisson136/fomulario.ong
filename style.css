@@ -1,0 +1,199 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    background: #000;       /* fundo preto */
+    color: #eee;            /* texto claro */
+  }
+  
+  /* ===== TOPO ===== */
+  .topo {
+    background: #b30000;    /* faixa vermelha */
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 15px 30px;
+    gap: 15px;
+  }
+  
+  .logo i {
+    font-size: 28px;
+    transition: transform 0.5s ease;
+    cursor: pointer;
+    color: #fff;
+  }
+  
+  .logo i:hover {
+    transform: rotate(360deg) scale(1.2);
+  }
+  
+  /* ===== FORM ===== */
+  form {
+    max-width: 900px;
+    background: #1a1a1a;       /* caixa cinza-escura */
+    padding: 25px;
+    margin: 30px auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(255,255,255,0.15);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  /* Labels e campos */
+  label {
+    font-weight: bold;
+    color: #fff;
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  input[type="password"],
+  input[type="file"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #333;
+    color: #fff;
+  }
+  
+  textarea {
+    resize: vertical;
+  }
+  
+  /* Checkbox */
+  .termos {
+    grid-column: 1 / -1;
+    color: #fff;
+  }
+  
+  /* Botões */
+  .botoes {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 15px;
+  }
+  
+  button {
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+  }
+  
+  button[type="submit"] {
+    background: #b30000;
+    color: #fff;
+  }
+  
+  button[type="reset"] {
+    background: #555;
+    color: #fff;
+  }
+  
+  button:hover {
+    opacity: 0.85;
+  }
+
+  .container {
+    display: flex;
+    min-height: 100vh; /* ocupa toda a altura da tela */
+  }
+  
+  .lado-esquerdo {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #000; /* Garante que o fundo seja preto para o contraste */
+  }
+  
+  /* Cria a primeira forma abstrata com gradiente */
+  .lado-esquerdo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 0, 0, 0.4) 0%,
+      rgba(150, 0, 0, 0.2) 50%,
+      transparent 100%
+    );
+    clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%); /* Forma de triângulo */
+  }
+  
+  /* Cria a segunda forma, sobreposta à primeira */
+  .lado-esquerdo {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+  }
+  
+  /* Efeito de transição suave */
+  .lado-esquerdo::before,
+  .lado-esquerdo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out; /* Adicionando a transição */
+  }
+  
+  /* Primeira forma (triângulo) */
+  .lado-esquerdo::before {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 0, 0, 0.4) 0%,
+      rgba(150, 0, 0, 0.2) 50%,
+      transparent 100%
+    );
+    clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);
+  }
+  
+  /* Segunda forma (losango) */
+  .lado-esquerdo::after {
+    background: linear-gradient(
+      45deg,
+      rgba(255, 0, 0, 0.6) 0%,
+      rgba(200, 0, 0, 0.3) 50%,
+      transparent 100%
+    );
+    clip-path: polygon(0 25%, 100% 0, 100% 75%, 0% 100%);
+    transform: rotate(30deg);
+  }
+  
+  /* Interação com o mouse */
+  .lado-esquerdo:hover::before {
+    transform: scale(1.1) translateX(-5%); /* Aumenta e move para a esquerda */
+  }
+  
+  .lado-esquerdo:hover::after {
+    transform: rotate(45deg) scale(1.2); /* Aumenta e gira */
+  }
+  
+  .lado-direito {
+    flex: 1; /* ocupa a outra metade */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #111; /* fundo escuro do formulário */
+    padding: 40px;
+  }
+  
+
+  
